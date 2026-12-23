@@ -1,6 +1,6 @@
 # 内置组件清单，由同步流程维护；scripts/update-readme.sh 据此生成 README 版本表
 # name	repo	ref	commit	date	target
 nerdtree	https://github.com/preservim/nerdtree	master	690d061b591525890f1471c6675bcb5bdc8cdff9	2025-09-26	pack/vendor/start/nerdtree
-vim-airline	https://github.com/vim-airline/vim-airline	master	8af6bbf5a8dbff52d480711b65afd6ef24895e0c	2026-12-21	pack/vendor/start/vim-airline
+vim-airline	https://github.com/vim-airline/vim-airline	master	aefd169ec7c80aac9d79b37e9456e7b38c7810ba	2026-12-23	pack/vendor/start/vim-airline
 vim-fugitive	https://github.com/tpope/vim-fugitive	master	3b753cf8c6a4dcde6edee8827d464ba9b8c4a6f0	2026-03-07	pack/vendor/start/vim-fugitive
 vim-plug	https://github.com/junegunn/vim-plug	master	4c4e56b5f7384369927a075804b6a17de7644edd	2026-11-07	vendor/plug.vim
