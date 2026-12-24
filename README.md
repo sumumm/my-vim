@@ -43,7 +43,7 @@ git pull                  # 拿到最新的 vimrc 模板与内置插件
 | nerdtree | [nerdtree](https://github.com/preservim/nerdtree) | master | [`690d061`](https://github.com/preservim/nerdtree/commit/690d061b591525890f1471c6675bcb5bdc8cdff9) | 2025-09-26 |
 | vim-airline | [vim-airline](https://github.com/vim-airline/vim-airline) | master | [`aefd169`](https://github.com/vim-airline/vim-airline/commit/aefd169ec7c80aac9d79b37e9456e7b38c7810ba) | 2026-12-23 |
 | vim-fugitive | [vim-fugitive](https://github.com/tpope/vim-fugitive) | master | [`3b753cf`](https://github.com/tpope/vim-fugitive/commit/3b753cf8c6a4dcde6edee8827d464ba9b8c4a6f0) | 2026-03-07 |
-| vim-plug | [vim-plug](https://github.com/junegunn/vim-plug) | master | [`4c4e56b`](https://github.com/junegunn/vim-plug/commit/4c4e56b5f7384369927a075804b6a17de7644edd) | 2026-11-07 |
+| vim-plug | [vim-plug](https://github.com/junegunn/vim-plug) | master | [`c403804`](https://github.com/junegunn/vim-plug/commit/c403804ad386d2f73fed351e6aadf0ee31708c5d) | 2026-12-24 |
 <!-- END AUTOGEN:components -->
 
 本表格由 `pack/plugins.tsv` 生成，请勿手动编辑。执行 `scripts/update-readme.sh` 刷新，`--check` 用于校验是否过期。
