@@ -4,9 +4,7 @@
 scriptencoding utf-8
 
 let s:spc = g:airline_symbols.space
-let s:current_bufnr = -1
-let s:current_tabnr = -1
-let s:current_modified = 0
+let s:current_layout = []
 
 function! airline#extensions#tabline#tabs#off()
   augroup airline_tabline_tabs
@@ -23,22 +21,24 @@ endfunction
 
 function! airline#extensions#tabline#tabs#invalidate()
   if exists('#airline')
-    let s:current_bufnr = -1
+    let s:current_layout = []
   endif
 endfunction
 
 function! airline#extensions#tabline#tabs#get()
-  let curbuf = bufnr('%')
   let curtab = tabpagenr()
+  let curwin = winnr()
+  let buffers = tabpagebuflist(curtab)
+  " Splitting a window or moving between its views can leave the buffer unchanged.
+  let modified = g:airline_detect_modified ? map(copy(buffers), 'getbufvar(v:val, "&modified")') : []
+  let layout = [curtab, &columns, curwin, buffers, modified]
   try
     call airline#extensions#tabline#tabs#map_keys()
   catch
     " no-op
   endtry
-  if curbuf == s:current_bufnr && curtab == s:current_tabnr && &columns == s:column_width
-    if !g:airline_detect_modified || getbufvar(curbuf, '&modified') == s:current_modified
-      return s:current_tabline
-    endif
+  if layout == s:current_layout
+    return s:current_tabline
   endif
 
   let s:filtered_buflist =  airline#extensions#tabline#buflist#list()
@@ -61,7 +61,6 @@ function! airline#extensions#tabline#tabs#get()
           endif
         endfor
       endif
-      let s:current_modified = (group == 'airline_tabmod') ? 1 : 0
     endif
     return group
   endfunction
@@ -88,10 +87,10 @@ function! airline#extensions#tabline#tabs#get()
   endif
 
   if get(g:, 'airline#extensions#tabline#show_splits', 1) == 1
-    let buffers = tabpagebuflist(curtab)
-    for nr in buffers
+    for i in range(len(buffers))
+      let nr = buffers[i]
       if index(s:filtered_buflist,nr) != -1
-        let group = airline#extensions#tabline#group_of_bufnr(buffers, nr) . "_right"
+        let group = airline#extensions#tabline#group_of_bufnr(buffers, nr, i + 1 == curwin) . '_right'
         call b.add_section_spaced(group, '%(%{airline#extensions#tabline#get_buffer_name('.nr.')}%)')
       endif
     endfor
@@ -101,9 +100,7 @@ function! airline#extensions#tabline#tabs#get()
   endif
   call airline#extensions#tabline#add_tab_label(b)
 
-  let s:current_bufnr = curbuf
-  let s:current_tabnr = curtab
-  let s:column_width = &columns
+  let s:current_layout = layout
   let s:current_tabline = b.build()
   return s:current_tabline
 endfunction
